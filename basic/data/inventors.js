@@ -20,3 +20,5 @@ const inventors = [
   { id: '9f4b0a2f-2c3e-4b7f-9d4e-0e1f2a3b4c19', first: 'Dennis', last: 'Ritchie', year: 1941 },
   { id: '0a5c1b30-3d4f-4c8a-0e5f-1f2a3b4c5d20', first: 'Linus', last: 'Torvalds', year: 1969 }
 ]
+
+export default inventors;

@@ -1,4 +1,4 @@
-const str = `<ul>
+  const str = `<ul>
   <li data-time="5:17">Flexbox Video</li>
   <li data-time="8:22">Flexbox Video</li>
   <li data-time="3:34">Redux Video</li>
@@ -25,5 +25,16 @@ const str = `<ul>
 // Tip: Obtener un array objetos, que cada elemento sea un video
 // Tip: Puedo utilizar split para separar el string en partes, y luego map para transformar cada parte en un objeto 
 // Tip2: Usar el map para transformar cada elemento del array en un objeto
+//console.log(str.split("\n"));
 
-console.log(str.split("\n"));
+function separarTiempoVideo() {
+const videosSeparados = str.split("\n");
+  videosSeparados.pop();
+  videosSeparados.shift();
+  return videosSeparados;
+}
+
+const videosSeparados = separarTiempoVideo();
+const videosFlexbox = videosSeparados.filter(video => video.includes("Flexbox")); 
+
+console.log(videosFlexbox)

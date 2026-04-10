@@ -7,9 +7,41 @@ const beers = [
 ];
 
 export function getPrice(abv, name){
-    console.log("getprice");
+    if (name === "Purple Iris") return 320;
+    if (abv < 5) return 300;
+
+    return 350;
 }
 
+export function ponerPrecios(lista){
+    return lista.map(
+        beer => {
+            return(
+                {
+                    ...beer,
+                    price: getPrice(beer.abv, beer.name)
+                }
+            )
+        }
+    )
+}
+
+export function ponerFileName(lista){
+    return lista.map(
+        beer => {
+            return(
+                {
+                    ...beer,
+                    file_name: beer.label.split("/").pop()
+                }
+            )
+        }
+    )
+}
+
+export function ordenarXTipo(lista){
+    return lista.sort((a, b) => a.type - b.type);
+}
 
 /** TODO **
  * En el siguiente array de objetos (beers)

@@ -11,10 +11,17 @@
  * **/
 
 import beers from "./data/beers.js";
-import { getPrice } from "./data/beers.js";
+import {ponerPrecios, ponerFileName, ordenarXTipo} from "./data/beers.js";
 import fs from "fs";
 
-fs.readFile
+//1-
+const beersConPrecio = ponerPrecios(beers);
+//console.log(beers);
 
-console.log(beers);
-getPrice();
+//2- 
+const beersFileName = ponerFileName(beers);
+//console.log(beersFileName);
+
+//3-
+const beersXTipo = ordenarXTipo(beers);
+console.log(beersXTipo);
