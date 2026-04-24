@@ -39,6 +39,30 @@ app.post('/api/inventors', (req, res) => {
     res.json(newInventor);
 });
 
+app.put('/api/inventors/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const inventor = inventors.find(inventor => inventor._id === id);
+    if (!inventor) {
+        res.status(404).json({ error: 'Inventor not found' });
+    } else {
+        inventor.first = req.body.first;
+        inventor.last = req.body.last;
+        inventor.year = parseInt(req.body.year);
+        res.json(inventor);
+    }
+});
+
+app.delete('/api/inventors/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const inventor = inventors.find(inventor => inventor._id === id);
+    if(!inventor){
+        res.status(404).json({ error: 'Inventor non existent'});
+    } else {
+        inventors.splice(inventors.indexOf(inventor), 1);
+        res.json(inventor);
+    }
+})
+
 app.listen(PORT, () => {
     console.log(`Servidor escuchando en el puerto ${PORT}`);
 });

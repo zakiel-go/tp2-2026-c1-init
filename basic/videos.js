@@ -27,14 +27,28 @@
 // Tip2: Usar el map para transformar cada elemento del array en un objeto
 //console.log(str.split("\n"));
 
-function separarTiempoVideo() {
-const videosSeparados = str.split("\n");
-  videosSeparados.pop();
-  videosSeparados.shift();
-  return videosSeparados;
+function separarVideos(categoria) {
+  const videosSeparados = str.split("\n");
+  return videosSeparados.filter(video => video.includes(categoria)); ;
 }
 
-const videosSeparados = separarTiempoVideo();
-const videosFlexbox = videosSeparados.filter(video => video.includes("Flexbox")); 
+const videosFlexbox = separarVideos("Flexbox Video");
 
 console.log(videosFlexbox)
+
+const videosFlexboxSegundos = videosFlexbox.map(video => {
+  const partes = video.split('"')[1].split(":");
+  const minutos = parseInt(partes[0]);
+  const segundos = parseInt(partes[1]);
+  /* atajo para extraer valores de un array y guardarlos en variables individuales en una sola línea.
+  const tiempoString = video.split('"'); --> "5:17"
+  const [minutos, segundos] = tiempoString.split(":"); --> el primer elemento en la primera variable y asi.
+  return Number(minutos) * 60 + Number(segundos);
+  */
+  return (minutos * 60) + segundos;
+});
+
+const totalSegundos = videosFlexboxSegundos.reduce((acc, tiempo) => acc + tiempo, 0);
+
+console.log(`Tiempo total: ${totalSegundos} sec`);
+
